@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Aureum Barber — API Docs</title>
+    <title>Barber Finance — API Docs</title>
     <link
       href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
       rel="stylesheet"
@@ -809,7 +809,7 @@
     <!-- ── SIDEBAR ── -->
     <aside>
       <div class="sidebar-logo">
-        <div class="wordmark">✦ AUREUM BARBER</div>
+        <div class="wordmark">✦ BARBER FINANCE</div>
         <div class="sub">API REFERENCE v1.0.0</div>
       </div>
 
@@ -864,8 +864,7 @@
         <a href="#tx-list" class="nav-item"
           ><span class="method-pill pill-get">GET</span> /transactions</a
         >
-        <a href="#tx-delete" class="nav-item"
-          ><span class="method-pill pill-delete">DEL</span> /:id</a
+</a
         >
       </div>
 
@@ -904,7 +903,7 @@
       <!-- HERO -->
       <div class="hero">
         <div class="hero-badge"><span class="dot"></span> v1.0.0 · Online</div>
-        <h1>Aureum Barber<br /><span>API Reference</span></h1>
+        <h1>Barber Finance<br /><span>API Reference</span></h1>
         <p>
           Documentação completa da API REST para gestão financeira e operacional
           de barbearias.
@@ -1224,7 +1223,7 @@
 {
   <span class="code-key">"email"</span>: <span class="code-str">"marcus@barbearia.com"</span>,
   <span class="code-key">"password"</span>: <span class="code-str">"senha_segura_123"</span>,
-  <span class="code-key">"fantasy_name"</span>: <span class="code-str">"Aureum Barber"</span>,
+  <span class="code-key">"fantasy_name"</span>: <span class="code-str">"Barber Finance"</span>,
   <span class="code-key">"owner_name"</span>: <span class="code-str">"Marcus Oliveira"</span>,
   <span class="code-key">"phone"</span>: <span class="code-str">"(11) 98765-4321"</span>
 }</pre>
@@ -1503,7 +1502,7 @@
   <span class="code-key">"id"</span>: <span class="code-str">"uuid"</span>,
   <span class="code-key">"email"</span>: <span class="code-str">"marcus@barbearia.com"</span>,
   <span class="code-key">"role"</span>: <span class="code-str">"owner"</span>,
-  <span class="code-key">"fantasy_name"</span>: <span class="code-str">"Aureum Barber"</span>,
+  <span class="code-key">"fantasy_name"</span>: <span class="code-str">"Barber Finance"</span>,
   <span class="code-key">"owner_name"</span>: <span class="code-str">"Marcus Oliveira"</span>,
   <span class="code-key">"phone"</span>: <span class="code-str">"(11) 98765-4321"</span>,
   <span class="code-key">"monthly_goal"</span>: <span class="code-num">10000.00</span>,
@@ -2114,6 +2113,149 @@
 
 <span class="code-comment"># Despesas de produtos</span>
 <span class="code-method">GET</span> <span class="code-url">/transactions/?type=saida&category=produtos</span></pre>
+                      <button class="copy-btn" onclick="copyCode(this)">
+                        copiar
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- UPDATE TX -->
+          <div class="endpoint" id="tx-update">
+            <div class="endpoint-header" onclick="toggle(this)">
+              <span class="method-badge badge-put">PUT</span>
+              <span class="endpoint-path"
+                >/transactions/<span class="param">{transaction_id}</span></span
+              >
+              <span class="auth-badge auth-required">auth</span>
+              <svg
+                class="chevron"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+            <div class="endpoint-body">
+              <div class="block-desc">
+                Edita uma transação existente (parcial ou completa). Apenas
+                campos enviados são atualizados. Verifica se a transação
+                pertence ao owner antes de atualizar.
+              </div>
+              <div class="endpoint-body-inner">
+                <div>
+                  <div class="block">
+                    <div class="block-label">Path Params</div>
+                    <table class="params-table">
+                      <tr>
+                        <th>Parâmetro</th>
+                        <th>Tipo</th>
+                        <th>Descrição</th>
+                      </tr>
+                      <tr>
+                        <td class="field-name">transaction_id</td>
+                        <td class="field-type">integer</td>
+                        <td>ID da transação (bigserial)</td>
+                      </tr>
+                    </table>
+                  </div>
+                  <div class="block">
+                    <div class="block-label">Body (todos os campos opcionais)</div>
+                    <table class="params-table">
+                      <tr>
+                        <th>Campo</th>
+                        <th>Tipo</th>
+                        <th>Descrição</th>
+                      </tr>
+                      <tr>
+                        <td class="field-name">type</td>
+                        <td class="field-type">string?</td>
+                        <td><code style="font-family:monospace">"entrada"</code> | <code style="font-family:monospace">"saida"</code></td>
+                      </tr>
+                      <tr>
+                        <td class="field-name">amount</td>
+                        <td class="field-type">float?</td>
+                        <td>Valor em reais</td>
+                      </tr>
+                      <tr>
+                        <td class="field-name">payment_method</td>
+                        <td class="field-type">string?</td>
+                        <td><code style="font-family:monospace">"pix"</code> | <code style="font-family:monospace">"cartao"</code> | <code style="font-family:monospace">"dinheiro"</code></td>
+                      </tr>
+                      <tr>
+                        <td class="field-name">card_fee_rate</td>
+                        <td class="field-type">float?</td>
+                        <td>Taxa do cartão (ex: 0.03 = 3%)</td>
+                      </tr>
+                      <tr>
+                        <td class="field-name">barber_id</td>
+                        <td class="field-type">uuid?</td>
+                        <td>Barbeiro responsável (entradas)</td>
+                      </tr>
+                      <tr>
+                        <td class="field-name">service_name</td>
+                        <td class="field-type">string?</td>
+                        <td>Nome do serviço (entradas)</td>
+                      </tr>
+                      <tr>
+                        <td class="field-name">notes</td>
+                        <td class="field-type">string?</td>
+                        <td>Observações</td>
+                      </tr>
+                      <tr>
+                        <td class="field-name">category</td>
+                        <td class="field-type">string?</td>
+                        <td>Categoria da despesa (saídas): <code style="font-family:monospace">produtos</code>, <code style="font-family:monospace">equipamentos</code>, <code style="font-family:monospace">aluguel</code>, <code style="font-family:monospace">marketing</code>, <code style="font-family:monospace">utilidades</code>, <code style="font-family:monospace">salarios</code>, <code style="font-family:monospace">manutencao</code>, <code style="font-family:monospace">outros</code></td>
+                      </tr>
+                      <tr>
+                        <td class="field-name">supplier</td>
+                        <td class="field-type">string?</td>
+                        <td>Fornecedor (saídas)</td>
+                      </tr>
+                      <tr>
+                        <td class="field-name">receipt_number</td>
+                        <td class="field-type">string?</td>
+                        <td>Número do recibo/nota</td>
+                      </tr>
+                    </table>
+                  </div>
+                  <div class="block">
+                    <div class="block-label">Respostas</div>
+                    <div class="response-list">
+                      <div class="response-item">
+                        <span class="status-code s200">200</span
+                        ><span class="response-desc">Transação atualizada com sucesso</span>
+                      </div>
+                      <div class="response-item">
+                        <span class="status-code s404">404</span
+                        ><span class="response-desc"
+                          >Transação não encontrada ou não pertence ao owner</span
+                        >
+                      </div>
+                      <div class="response-item">
+                        <span class="status-code s401">401</span
+                        ><span class="response-desc">Token inválido ou ausente</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <div class="block">
+                    <div class="block-label">Exemplo — editar valor e método de pagamento</div>
+                    <div class="code-block-wrapper">
+                      <pre><span class="code-method">PUT</span> <span class="code-url">/transactions/42</span>
+<span class="code-header">Authorization</span>: Bearer {token}
+<span class="code-header">Content-Type</span>: application/json
+
+{
+  <span class="code-key">"amount"</span>: <span class="code-num">65.00</span>,
+  <span class="code-key">"payment_method"</span>: <span class="code-str">"pix"</span>
+}</pre>
                       <button class="copy-btn" onclick="copyCode(this)">
                         copiar
                       </button>
